@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="PosterCard" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="renderItem" />
+  </interface>
+  <script type="text/brightscript" uri="PosterCard.brs" />
+  <children>
+    <Rectangle id="cardBackground" width="166" height="254" color="#151B27" />
+    <Rectangle id="posterFallback" translation="[3,3]" width="160" height="214" color="#202838" />
+    <Poster id="poster" translation="[3,3]" width="160" height="214" loadDisplayMode="scaleToFit" />
+    <Label id="posterFallbackLabel" text="CAPA INDISPONÍVEL" translation="[10,91]"
+      width="146" height="40" horizAlign="center" color="#9AA6B8" font="font:Small" wrap="true" />
+    <Label id="title" translation="[6,220]" width="154" height="30" color="#F1F3F7"
+      font="font:Small" horizAlign="center" ellipsisText="..." />
+  </children>
+</component>

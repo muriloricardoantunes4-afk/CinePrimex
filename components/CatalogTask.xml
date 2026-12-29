@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="CatalogTask" extends="Task">
+  <interface>
+    <field id="catalogData" type="assocarray" />
+    <field id="errorMessage" type="string" />
+    <field id="itemCount" type="integer" value="0" />
+    <field id="duplicateCount" type="integer" value="0" />
+  </interface>
+  <script type="text/brightscript" uri="CatalogTask.brs" />
+</component>

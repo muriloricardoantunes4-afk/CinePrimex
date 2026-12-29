@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<component name="HomeScene" extends="Scene">
+  <interface>
+    <function name="loadCatalog" />
+  </interface>
+  <script type="text/brightscript" uri="HomeScene.brs" />
+  <children>
+    <Rectangle id="bg" width="1280" height="720" color="#080B12" />
+    <Rectangle translation="[0,0]" width="1280" height="7" color="#D91F36" opacity="0.95" />
+    <Rectangle translation="[0,98]" width="1280" height="1" color="#343C4B" opacity="0.8" />
+    <Rectangle translation="[270,119]" width="1" height="565" color="#30394A" opacity="0.75" />
+    <Rectangle translation="[1040,125]" width="200" height="510" color="#121824" opacity="0.45" />
+    <Rectangle translation="[935,165]" width="3" height="3" color="#C9D3E3" opacity="0.4" />
+    <Rectangle translation="[1180,430]" width="4" height="4" color="#E74458" opacity="0.5" />
+    <Rectangle translation="[1020,590]" width="3" height="3" color="#91A4C4" opacity="0.35" />
+
+    <Poster id="logo" uri="pkg:/images/logo.png" width="205" height="72" translation="[48,12]" />
+    <Label id="tagline" text="SEU CINEMA, EM CASA" translation="[280,34]" width="400" height="32"
+      color="#AAB4C4" font="font:Small" />
+    <Label id="connection" text="Preparando catálogo" translation="[790,34]" width="430" height="32"
+      horizAlign="right" color="#ADB6C5" font="font:Small" />
+
+    <Label id="sectionHeading" text="FILMES" translation="[315,112]" width="880" height="42"
+      color="#F0F2F6" font="font:Medium" />
+    <LabelList id="menu" translation="[42,145]" itemSize="[210,56]" numRows="4" />
+    <MarkupGrid id="catalogGrid" translation="[305,165]" width="900" height="270" itemSize="[166,254]"
+      itemSpacing="[14,12]" numColumns="5" itemComponentName="PosterCard"
+      drawFocusFeedback="true" />
+
+    <Label id="detailsTitle" text="" translation="[315,455]" width="860" height="44"
+      color="#FFFFFF" font="font:Medium" />
+    <Label id="detailsMeta" text="" translation="[315,500]" width="860" height="28"
+      color="#E24A5D" font="font:Small" />
+    <Label id="detailsDescription" text="" translation="[315,535]" width="860" height="86"
+      color="#B9C2D0" font="font:Small" wrap="true" />
+
+    <BusySpinner id="spinner" translation="[615,300]" visible="true" />
+    <Label id="loading" text="CARREGANDO CINEPRIMEX..." translation="[390,370]"
+      width="500" height="38" horizAlign="center" color="#E74458" font="font:Small" />
+    <Label id="hint" text="Conectando ao catálogo remoto..." translation="[330,410]"
+      width="820" height="55" horizAlign="center" color="#C2C9D4" font="font:Small" wrap="true" />
+    <Label id="footer" text="OK  Selecionar     BACK  Voltar     Setas  Navegar"
+      translation="[315,682]" width="850" height="26" color="#778397" font="font:Small" />
+
+    <Group id="detailView" visible="false">
+      <Rectangle width="1280" height="720" color="#080B12" opacity="0.98" />
+      <Rectangle translation="[36,120]" width="4" height="520" color="#D91F36" />
+      <Rectangle translation="[90,135]" width="280" height="410" color="#202838" />
+      <Poster id="detailPoster" translation="[95,140]" width="270" height="400" loadDisplayMode="scaleToFit" />
+      <Label id="detailPosterFallback" text="CAPA INDISPONÍVEL" translation="[115,315]"
+        width="230" height="48" horizAlign="center" color="#9AA6B8" font="font:Small" wrap="true" />
+      <Label id="detailViewTitle" text="" translation="[420,150]" width="770" height="64"
+        color="#FFFFFF" font="font:Large" wrap="true" />
+      <Label id="detailViewMeta" text="" translation="[420,225]" width="770" height="34"
+        color="#E74458" font="font:Small" />
+      <Label id="detailViewDescription" text="" translation="[420,270]" width="770" height="190"
+        color="#C3CBD7" font="font:Medium" wrap="true" />
+      <Label id="detailNotice" text="" translation="[420,470]" width="770" height="48"
+        color="#E9B75B" font="font:Small" wrap="true" />
+      <LabelList id="detailActions" translation="[420,535]" itemSize="[430,58]" numRows="2" />
+      <Label id="detailFooter" text="OK  Confirmar     BACK  Voltar"
+        translation="[420,680]" width="750" height="26" color="#8994A6" font="font:Small" />
+    </Group>
+    <Video id="video" width="1280" height="720" visible="false" />
+  </children>
+</component>

@@ -1,0 +1,12 @@
+title=CinePrimex
+major_version=1
+minor_version=0
+build_version=00001
+## Roku channel
+### developer_id=Murilo
+### channel_name=CinePrimex
+### channel_version=1.0
+### channel_build=00001
+### channel_description=CinePrimex Roku player and catalog
+### channel_splash_screen=images/splash_hd.jpg
+### channel_icon=images/logo.png
