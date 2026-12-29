@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Catálogo CinePrimex de filmes, séries e animes.">
+  <title>CinePrimex</title>
+  <link rel="icon" href="./logo.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CinePrimex, início">
+      <img class="brand-logo" src="./logo.png" alt="">
+    </a>
+    <p class="tagline">SEU CINEMA, EM CASA</p>
+    <span id="connection-status" class="connection-status" role="status">Conectando ao catálogo...</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">CATÁLOGO ONLINE</p>
+      <h1 id="page-title">Encontre seu próximo filme.</h1>
+      <p class="hero-copy">Explore títulos fornecidos pelo catálogo CinePrimex.</p>
+    </section>
+
+    <nav class="collections" aria-label="Seções do catálogo" role="tablist">
+      <button class="collection-tab is-active" type="button" role="tab" aria-selected="true" data-collection="movies">Filmes</button>
+      <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection="series">Séries</button>
+      <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection="animes">Animes</button>
+      <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection="liveTv">TV ao vivo</button>
+    </nav>
+
+    <section class="catalog-section" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CINEPRIMEX</p>
+          <h2 id="collection-title">Filmes</h2>
+        </div>
+        <label class="search-box">
+          <span class="visually-hidden">Pesquisar títulos</span>
+          <input id="search" type="search" autocomplete="off" placeholder="Pesquisar no catálogo">
+        </label>
+      </div>
+      <p id="catalog-message" class="catalog-message is-loading" role="status">Carregando títulos...</p>
+      <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="details" class="details-panel" aria-labelledby="details-title" hidden>
+      <button id="close-details" class="close-button" type="button">Fechar detalhes</button>
+      <div id="details-poster" class="details-poster poster-placeholder">CAPA INDISPONÍVEL</div>
+      <div class="details-copy">
+        <p id="details-meta" class="eyebrow"></p>
+        <h2 id="details-title"></h2>
+        <p id="details-description" class="details-description"></p>
+        <p id="playback-message" class="playback-message" role="status"></p>
+        <div id="sources" class="source-actions" aria-label="Fontes disponíveis"></div>
+      </div>
+    </section>
+
+    <section id="player-section" class="player-section" aria-label="Reprodutor" hidden>
+      <div class="player-heading">
+        <h2 id="player-title"></h2>
+        <button id="stop-player" class="close-button" type="button">Fechar reprodução</button>
+      </div>
+      <video id="player" controls playsinline preload="metadata"></video>
+      <p id="player-status" class="catalog-message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>O catálogo e as fontes são fornecidos pelos responsáveis pelo conteúdo. Use somente fontes autorizadas.</p>
+  </footer>
+</body>
+</html>

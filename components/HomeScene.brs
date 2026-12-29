@@ -6,6 +6,7 @@ sub init()
     m.grid = m.top.findNode("catalogGrid")
     m.spinner = m.top.findNode("spinner")
     m.sectionHeading = m.top.findNode("sectionHeading")
+    m.searchInput = m.top.findNode("searchInput")
     m.detailsTitle = m.top.findNode("detailsTitle")
     m.detailsMeta = m.top.findNode("detailsMeta")
     m.detailsDescription = m.top.findNode("detailsDescription")
@@ -19,8 +20,8 @@ sub init()
     m.detailActions = m.top.findNode("detailActions")
     m.video = m.top.findNode("video")
 
-    m.collectionKeys = ["movies", "series", "animes", "liveTv"]
-    m.collectionLabels = ["Filmes", "Séries", "Animes", "TV ao vivo"]
+    m.collectionKeys = ["movies", "series", "animes", "liveTv", "search"]
+    m.collectionLabels = ["Filmes", "Séries", "Animes", "TV ao vivo", "Pesquisar"]
     m.activeCollection = "movies"
     m.displayItems = []
     m.catalogReady = false
@@ -34,6 +35,8 @@ sub init()
     m.menu.content = menuContent
     m.menu.observeField("itemSelected", "onSelect")
     m.menu.visible = false
+    m.searchInput.observeField("text", "onSearchChanged")
+    m.searchInput.visible = false
     m.grid.observeField("itemFocused", "onCatalogItemFocused")
     m.grid.observeField("itemSelected", "onCatalogItemSelected")
     m.detailActions.observeField("itemSelected", "onDetailActionSelected")
@@ -115,8 +118,45 @@ sub onSelect()
 
     m.activeCollection = m.collectionKeys[index]
     m.sectionHeading.text = UCase(m.collectionLabels[index])
+    if m.activeCollection = "search"
+        m.searchInput.visible = true
+        m.searchInput.text = ""
+        m.focusArea = "search"
+        m.searchInput.setFocus(true)
+    else
+        m.searchInput.visible = false
+        m.searchInput.text = ""
+        m.focusArea = "menu"
+    end if
     refreshCatalogGrid()
 end sub
+
+sub onSearchChanged()
+    if m.activeCollection <> "search" or not m.catalogReady then return
+    refreshCatalogGrid()
+end sub
+
+function searchCatalogItems(query as String) as Object
+    results = []
+    normalizedQuery = LCase(Trim(query))
+    if normalizedQuery = "" then return results
+
+    for each collectionName in ["movies", "series", "animes"]
+        if not m.catalog.DoesExist(collectionName) then continue for
+        collection = m.catalog[collectionName]
+        if type(collection) <> "roArray" then continue for
+
+        for each item in collection
+            if type(item) <> "roAssociativeArray" then continue for
+            title = catalogFieldText(item, "title")
+            description = catalogFieldText(item, "description")
+            if Instr(1, LCase(title), normalizedQuery) > 0 or Instr(1, LCase(description), normalizedQuery) > 0
+                results.Push(item)
+            end if
+        end for
+    end for
+    return results
+end function
 
 sub refreshCatalogGrid()
     root = CreateObject("roSGNode", "ContentNode")
@@ -129,19 +169,23 @@ sub refreshCatalogGrid()
         return
     end if
 
-    if not m.catalog.DoesExist(m.activeCollection)
-        m.grid.content = root
-        m.grid.visible = false
-        m.hint.text = "A seção selecionada não está disponível no catálogo."
-        return
-    end if
+    if m.activeCollection = "search"
+        items = searchCatalogItems(m.searchInput.text)
+    else
+        if not m.catalog.DoesExist(m.activeCollection)
+            m.grid.content = root
+            m.grid.visible = false
+            m.hint.text = "A seção selecionada não está disponível no catálogo."
+            return
+        end if
 
-    items = m.catalog[m.activeCollection]
-    if type(items) <> "roArray"
-        m.grid.content = root
-        m.grid.visible = false
-        m.hint.text = "A lista desta seção está inválida."
-        return
+        items = m.catalog[m.activeCollection]
+        if type(items) <> "roArray"
+            m.grid.content = root
+            m.grid.visible = false
+            m.hint.text = "A lista desta seção está inválida."
+            return
+        end if
     end if
 
     for each item in items
@@ -158,8 +202,12 @@ sub refreshCatalogGrid()
     m.grid.content = root
     m.grid.visible = (m.displayItems.count() > 0)
     if m.displayItems.count() = 0
-        if m.catalogTask.itemCount = 0
+        if m.activeCollection = "search" and Trim(m.searchInput.text) = ""
+            m.hint.text = "Digite um título para pesquisar."
+        else if m.catalogTask.itemCount = 0
             m.hint.text = "Catálogo remoto vazio: nenhum item cadastrado."
+        else if m.activeCollection = "search"
+            m.hint.text = "Nenhum resultado para esta pesquisa."
         else
             m.hint.text = "Nenhum título cadastrado nesta seção."
         end if
@@ -418,7 +466,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
 
     if key = "back"
-        if m.focusArea = "player"
+        if m.focusArea = "search"
+            m.searchInput.visible = false
+            m.menu.setFocus(true)
+            m.focusArea = "menu"
+            return true
+        else if m.focusArea = "player"
             m.video.control = "stop"
             m.video.visible = false
             m.detailView.visible = true
@@ -451,6 +504,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     end if
 
     if key = "right" and m.focusArea = "menu" and m.grid.visible
+        m.grid.setFocus(true)
+        m.focusArea = "grid"
+        return true
+    end if
+
+    if key = "down" and m.focusArea = "search" and m.grid.visible
         m.grid.setFocus(true)
         m.focusArea = "grid"
         return true

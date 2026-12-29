@@ -22,7 +22,9 @@
 
     <Label id="sectionHeading" text="FILMES" translation="[315,112]" width="880" height="42"
       color="#F0F2F6" font="font:Medium" />
-    <LabelList id="menu" translation="[42,145]" itemSize="[210,56]" numRows="4" />
+    <TextEditBox id="searchInput" translation="[775,108]" width="415" height="48"
+      hintText="Digite um título" visible="false" />
+    <LabelList id="menu" translation="[42,145]" itemSize="[210,56]" numRows="5" />
     <MarkupGrid id="catalogGrid" translation="[305,165]" width="900" height="270" itemSize="[166,254]"
       itemSpacing="[14,12]" numColumns="5" itemComponentName="PosterCard"
       drawFocusFeedback="true" />
